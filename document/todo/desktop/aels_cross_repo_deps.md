@@ -15,7 +15,7 @@ description: CFDesktop 消费的 AELS 组织独立仓（含拟新建）的跨仓
 | 仓 | 作用 | CFDesktop 关系 |
 |----|------|----------------|
 | **QuarkWidgets** | 跨项目统一 Qt 组件基座（MD3 五层 pipeline） | 已通过 submodule `third_party/QuarkWidgets/` 消费（CMake 目标 `QuarkWidgets::quarkwidgets`） |
-| **aex** | 轻量 C++ 扩展库 | 已通过 submodule `third_party/aex/` 消费 |
+| **aex** | 轻量 C++ 扩展库 | 2026-12-05 起 vendor 进主仓 `third_party/aex/`（只读镜像），不再是 submodule。来源与约定见下方「四、aex vendor 记录」 |
 | **miniwget** | 现代 C++ mini wget | aels-apprepo 下载层复用 |
 | **imx-forge / rk-forge** | 板级 uboot/kernel/rootfs 补丁 | aels-ota 双 rootfs A/B 切换承载于此 |
 | **lightroot** | 现代化 BuildRoot（根文件系统构建） | 与 OTA/部署同层 |
@@ -160,7 +160,28 @@ description: CFDesktop 消费的 AELS 组织独立仓（含拟新建）的跨仓
 
 ---
 
-## 四、相关文档
+## 四、aex vendor 记录（2026-12-05）
+
+| 项 | 值 |
+|----|----|
+| 来源仓库 | https://github.com/Awesome-Embedded-Learning-Studio/aex |
+| 快照 commit | `11ea60a26c1aef3d1173f4b7f609746aa8b13042`，是 `v0.1.0` 之后一个提交，只多了一个 CI workflow 文件，头文件与 `v0.1.0` 相同 |
+| tree hash | `9747e61f1f471492653558a480a727a770fb0b31`，校验命令 `git rev-parse HEAD:third_party/aex` |
+| 搬入 commit | `abd7ee059`（`build: vendor aex instead of tracking it as a submodule`） |
+| CMake 接入 | 根 `CMakeLists.txt` 里 `add_subdirectory(third_party/aex)`，`aex::aex` 仍由 aex 自带的 `CMakeLists.txt` 定义，不再走 `setup_third_party()` 的 FetchContent 兜底 |
+
+**为什么不再跟上游**：上游 main 在 `0f26ae3`（`feat: migrate to next stage`）重写成 v0.2.0，`include/aex/` 从 20 个文件换成 9 个。本项目直接 include 的 16 个头文件（`expected`、`weak_ptr`、`policy_chain`、`singleton`、`scope_guard`、`span`、三个 `factory`、`lockfree/mpsc_queue`、`indexed_vector`、`helpers/once_init`、几个 `macro`）在上游全部删除，名为 `aex::patterns` 的兼容层是空的 INTERFACE 目标。上游还要求 CMake 3.28，本项目是 3.16。所以 submodule 指针没法再往前走，改为随仓携带一份快照。
+
+**约定**：`third_party/aex/` 当只读镜像，不在主仓里改。要更新就从上游重新 `git archive` 导出整树替换，让 tree hash 保持可校验。aex 自带的 7 个单测在上游 main 也已删除，这份拷贝是它们唯一的家，用 `cmake -S third_party/aex -B <build>` 单独跑。
+
+哪天确实需要本地改动，先定下面两件事之一，否则 QuarkWidgets standalone 和 CFDesktop 内的构建会看到两个不同的 aex：
+
+- 回上游开一条 v0.1.x 维护线，改完再重新 vendor。
+- 把 QuarkWidgets 也改成 vendor。它 standalone 构建时目前仍然 FetchContent 上游 `aex @ v0.1.0`（见 `third_party/QuarkWidgets/CMakeLists.txt`）。
+
+---
+
+## 五、相关文档
 
 - 总体规划：[summary.md](summary.md)
 - 基础设施（IPC）：[06_infrastructure.md](06_infrastructure.md)

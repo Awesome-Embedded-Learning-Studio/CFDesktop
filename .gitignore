@@ -22,8 +22,8 @@ document/api/
 .vscode
 
 # third_party dependencies (downloaded during configuration)
-# FetchContent-downloaded deps stay ignored; tracked submodules are re-included
-# so their gitlink + .gitmodules are committed.
+# FetchContent-downloaded deps stay ignored. The vendored aex tree and the
+# QuarkWidgets submodule (gitlink + .gitmodules) are re-included.
 third_party/*/
 !third_party/aex/
 !third_party/QuarkWidgets/

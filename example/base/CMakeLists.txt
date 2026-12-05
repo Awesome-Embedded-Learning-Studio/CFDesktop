@@ -1,4 +1,4 @@
-# NOTE: the policy_chain common example now lives in the aex submodule.
+# NOTE: the policy_chain common example now lives in vendored aex (third_party/aex/example).
 
 log_info("Example Base" "Start From System Configurations")
 add_subdirectory(system)

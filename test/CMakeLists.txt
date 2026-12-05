@@ -35,7 +35,7 @@ else()
     set(QT_TEST_AVAILABLE FALSE)
 endif()
 
-# NOTE: base foundation unit tests now live in the aex submodule
+# NOTE: base foundation unit tests now live in vendored aex
 # (third_party/aex/test) and run from aex's own standalone build.
 
 # Add config manager tests subdirectory

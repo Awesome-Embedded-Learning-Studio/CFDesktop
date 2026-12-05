@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.16)
 # ============================================================
 # Header-only exposure for base/include (system probes + platform helpers).
 # Foundation utilities (expected, scope_guard, weak_ptr, macro, ...) were
-# extracted to the aex submodule; retained headers (e.g. windows/co_helper.hpp)
+# extracted to aex (vendored under third_party/aex); retained headers (e.g. windows/co_helper.hpp)
 # include them, so aex::aex is propagated here.
 # ============================================================
 add_library(cfbase_headers INTERFACE)
