@@ -2,6 +2,12 @@ MIT License
 
 Copyright (c) 2026 Awesome-Embedded-Learning-Studio
 
+Scope notice: this MIT License does not cover the photographic images under
+assets/site/.vitepress/public/images/ (the CFGallery wallpaper collection). Those
+images remain the copyright of their photographers and are redistributed under
+CC BY-NC-ND 4.0; see assets/ASSETS_LICENSE.md and assets/CREDITS.md. Everything
+else in this repository, including the code under assets/, is MIT.
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

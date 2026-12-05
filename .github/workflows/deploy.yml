@@ -43,6 +43,18 @@ jobs:
       - name: Build docs
         run: pnpm build
 
+      # assets/ is the CFGallery VitePress site (imported from CF-Gallery). It keeps
+      # its own npm lockfile and `base: /CFDesktop/cfgallery/`, so its output is nested
+      # under the docs site at cfgallery/ and both deploy as one Pages site.
+      - name: Build CFGallery (assets/)
+        working-directory: assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Nest CFGallery under the docs site
+        run: cp -r assets/site/.vitepress/dist site/.vitepress/dist/cfgallery
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

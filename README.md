@@ -4,7 +4,7 @@
 
   ### 为嵌入式设备打造的现代化 Material Design 3 桌面框架
 
-  [![License: MIT][license-badge]] [![Version: 1.0.0-rc1][version-badge]]
+  [![License: MIT][license-badge]] [![Version: 1.0.1][version-badge]]
   [![C++23][cpp-badge]] [![Qt 6.8][qt-badge]] [![CMake][cmake-badge]]
   [![Documentation][docs-badge]]
 
@@ -93,6 +93,8 @@
 | UI 核心 | [ui/core/](ui/core/) | Material Design 主题引擎、Token 系统 |
 | UI 组件 | [ui/components/](ui/components/) | 动画工厂、动画组、策略模式 |
 | UI 控件 | [ui/widget/material/](ui/widget/material/) | Material Design 控件实现 |
+| 桌面小应用 | [apps/](apps/) | calculator、noter、alarm_clock、calendar、system_state 五个独立可执行文件，桌面用 QProcess 启动，随 CFDesktop 一起构建（`CFDESKTOP_BUILD_APPS`），说明见 [apps/README.md](apps/README.md) |
+| 壁纸资源包 | [assets/](assets/) | 原 CF-Gallery 仓（站点名 CFGallery）：风景静物摄影收录站（VitePress）和 CFDesktop 壁纸资源包。壁纸包不参与编译，桌面在主图源（配置的 `source_path` 或 `Pictures/`）为空时回退到递归扫描 `Wallpapers/` 来发现它。说明见 [assets/README.md](assets/README.md) |
 
 ### Display Backend
 
@@ -208,7 +210,7 @@ pnpm build
 
 ## 许可证
 
-本项目采用 [MIT](LICENSE) 开源许可证。
+本项目采用 [MIT](LICENSE) 开源许可证。`assets/` 下的图片不在 MIT 范围内，著作权归摄影师，我们按 CC BY-NC-ND 4.0 收录和分发它们，详见 [assets/ASSETS_LICENSE.md](assets/ASSETS_LICENSE.md)。
 
 ---
 
@@ -220,7 +222,7 @@ pnpm build
 
 <!-- Badge Links -->
 [license-badge]: https://img.shields.io/badge/License-MIT-yellow.svg
-[version-badge]: https://img.shields.io/badge/version-0.18.0-blue.svg
+[version-badge]: https://img.shields.io/badge/version-1.0.1-blue.svg
 [cpp-badge]: https://img.shields.io/badge/C++-23-00599C.svg
 [qt-badge]: https://img.shields.io/badge/Qt-6.8-41CD52.svg
 [cmake-badge]: https://img.shields.io/badge/CMake-3.16+-064F8C.svg

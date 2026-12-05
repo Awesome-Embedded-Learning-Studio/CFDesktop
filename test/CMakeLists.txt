@@ -64,4 +64,11 @@ add_subdirectory(notification)
 # Add boot_test subdirectory (legacy tests)
 add_subdirectory(boot_test)
 
+# Add bundled-apps tests (apps/, imported from CFDeskit). The app targets they
+# link are defined later by add_subdirectory(apps) in the root CMakeLists.txt;
+# CMake resolves target names at generate time, so the order is fine.
+if(CFDESKTOP_BUILD_APPS)
+    add_subdirectory(apps)
+endif()
+
 log_info("TestFramework" "All test modules configured")

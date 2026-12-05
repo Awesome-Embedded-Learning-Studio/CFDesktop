@@ -21,7 +21,8 @@ description: CFDesktop 消费的 AELS 组织独立仓（含拟新建）的跨仓
 | **lightroot** | 现代化 BuildRoot（根文件系统构建） | 与 OTA/部署同层 |
 | **edgecv** | OpenCV 封装（desktop + embedded） | 相机/图像应用可选依赖 |
 | **bareline** | 嵌入式+PC CLI 交互框架 | 终端 App 的 pty 层可借鉴 |
-| **CF-Gallery** | 摄影静物壁纸静态资源包（CC BY-NC-ND 4.0，VitePress 收录站） | **非构建依赖**：运行时动态发现——资源包安装到 `<desktop_active_root>/Wallpapers/<pack>/`（默认 `~/desktop/Wallpapers/`）即被壁纸层递归扫描消费。CFDesktop 零编译期耦合（**无 submodule、无 `#ifdef`、无 CMake option**）；图片绝不进二进制，「开关」=是否安装了该资源包。 |
+| **CF-Gallery** | 摄影静物壁纸静态资源包（CC BY-NC-ND 4.0，VitePress 收录站） | **非构建依赖**：运行时动态发现——资源包安装到 `<desktop_active_root>/Wallpapers/<pack>/`（默认 `~/desktop/Wallpapers/`），桌面在主图源（配置的 `source_path` 或 `Pictures/`）为空时回退到递归扫描这个目录。CFDesktop 零编译期耦合（**无 submodule、无 `#ifdef`、无 CMake option**）；图片绝不进二进制，「开关」=是否安装了该资源包。2026-12-05 起搬进主仓 `assets/`，站点由主仓 CI 一起发，见下方第五节 CFDeskit / CF-Gallery 搬入记录。 |
+| **CFDeskit** | 桌面小应用集（calculator、noter、alarm_clock、calendar、system_state，各自独立可执行，Qt6 + QuarkWidgets，MIT） | 2026-12-05 起搬进主仓 `apps/`，随主仓一起构建（`CFDESKTOP_BUILD_APPS`，默认 ON），部署到 `<desktop_active_root>/apps/<id>/` 后由 `AppDiscoverer` 发现，见下方第五节 CFDeskit / CF-Gallery 搬入记录 |
 
 ---
 
@@ -181,7 +182,33 @@ description: CFDesktop 消费的 AELS 组织独立仓（含拟新建）的跨仓
 
 ---
 
-## 五、相关文档
+## 五、CFDeskit / CF-Gallery 搬入记录（2026-12-05）
+
+| 项 | CFDeskit → `apps/` | CF-Gallery → `assets/` |
+|----|----|----|
+| 来源仓库 | https://github.com/Awesome-Embedded-Learning-Studio/CFDeskit（桌面小应用集，MIT，同一作者） | https://github.com/Awesome-Embedded-Learning-Studio/CF-Gallery（摄影收录站 + 壁纸资源包，代码 MIT，图片 CC BY-NC-ND 4.0） |
+| 上游 commit | `d59604f364f2504a25e79979aee9574f2d9e6ac8` | `f6d87581a2da0a022932af44736586caa5a01550` |
+| 导入时 tree hash | `28f6434358541c09b9c54be5e4dd043166ee7042`，与上游根树一致。校验命令 `git rev-parse cd9125ef0:apps` | `aef62284ff4f11453c9a044df3ae7c51ded0835e`，与上游根树一致。校验命令 `git rev-parse 0a5dcc992:assets` |
+| 导入提交（`git subtree add`） | `cd9125ef0` | `0a5dcc992` |
+| 接线提交（把搬进来的目录接进主仓构建或站点发布的提交） | `4e182b770`（`build: wire the imported apps/ into the CFDesktop build`） | `8f3191cdf`（`ci,build: ship CFGallery (assets/) as part of the CFDesktop Pages site`） |
+| 落在哪 | `apps/<app>/`，五个应用 calculator、noter、alarm_clock、calendar、system_state，加共享头 `apps/abi_check.hpp`。calculator parser 测试挪到 `test/apps/calculator/`（`apps_calculator_parser_test`，15 例） | `assets/`，VitePress 站点（`assets/site/`）、图片（`assets/site/.vitepress/public/images/`）、构建脚本和许可文件（`assets/LICENSE`、`assets/ASSETS_LICENSE.md`、`assets/CREDITS.md`） |
+| 怎么接入 | 根 `CMakeLists.txt`：`option(CFDESKTOP_BUILD_APPS ... ON)` 声明在 `test/` 之前，`add_subdirectory(apps)` 放在 `test/` 之后。`aex::aex` 和 `QuarkWidgets::quarkwidgets` 用根里的目标，apps 和桌面编同一个 QuarkWidgets 版本（submodule 指在 QuarkWidgets 仓的 `cc59c4d`，是 v0.1.0 之后 14 个提交。CFDeskit 原来的 QuarkWidgets submodule 指在 `ce02a57`，是导出运行时 ABI 版本号的提交）。部署约定不变：`cmake --install <build> --prefix <prefix>` 装到 `<prefix>/apps/<id>/{exe, app.json}`，外加 `<prefix>/apps/libquarkwidgets.so` 和 `<prefix>/apps/libcfbase.so`，`INSTALL_RPATH=$ORIGIN/..`。`<prefix>` 就是上文的 `<desktop_active_root>`，Linux 默认 `~/desktop` | 不进 CMake，运行时发现。`.github/workflows/deploy.yml`、`docs-check.yml` 在 `assets/` 下 `npm ci && npm run build`，把 `assets/site/.vitepress/dist` 拷到主站产物的 `cfgallery/` 子目录，一个 Pages 站点一起发。站点 URL 从 `https://awesome-embedded-learning-studio.github.io/CF-Gallery/` 变成 `https://awesome-embedded-learning-studio.github.io/CFDesktop/cfgallery/`，段名用 `cfgallery` 而不是 `assets`，因为主站自己编译出的 JS/CSS 已经占着 `/CFDesktop/assets/`。`assets/.github/` 里原来的 workflow 删了（GitHub 只跑根目录的）。壁纸安装方式不变：`cd assets && bash scripts/install-to-cfdesktop.sh` 装到 `~/desktop/Wallpapers/cfgallery/` |
+
+tree hash 只在导入提交处有意义。之后我们在两个目录里都改过东西，你拿 `HEAD:apps`、`HEAD:assets` 去对表里的值，对不上是正常的。
+
+**为什么搬**：我们想减少仓库数量，一起维护。搬进来以后，apps 直接用主仓的 `aex::aex` 和 `QuarkWidgets::quarkwidgets`，和桌面本体编同一个 QuarkWidgets 版本。CFDeskit 自己带的 `third_party/`（aex 拷贝 + QuarkWidgets gitlink）、`cmake/`、`.github/`、`.gitmodules`、`.gitignore`、`LICENSE` 因此用不着了，我们在接线提交里把它们一起删掉。calculator parser 的测试也由我们挪到 `test/apps/`，`linux_run_tests.sh` 能跑到它。
+
+**约定**：`apps/` 和 `assets/` 是活的源码，后续改动直接在主仓提交，你可以直接改，不像 `third_party/aex/` 那样只读镜像。展示图由 `assets/scripts/gen-images.mjs` 从原片生成，原片不进仓。图片按 CC BY-NC-ND 4.0 发布，著作权归摄影师 HNHKHNH（56 张）和 BombaxCeiba（12 张），ND 条款禁止衍生，所以我们不在主仓里再改动或裁剪 `assets/site/.vitepress/public/images/` 下的展示图。我们让 `assets/ASSETS_LICENSE.md`、`assets/CREDITS.md`、`assets/LICENSE` 原地保留，并在根 `LICENSE` 里加了范围说明。
+
+**去重**：CFDeskit 原来带了一份 cfbase 探针的静态拷贝 `apps/system_state/vendored-cfbase/`（来自 `0a5c8ada6`，54 个文件），我们已在提交 `f3f37dabd` 里删掉，`system_state` 改为直接链接根构建的 `cfbase`（跟桌面本体和 `test/system` 同一个目标）。cfbase 是动态库，所以部署时 `libcfbase.so` 跟 `libquarkwidgets.so` 一起装进 `<prefix>/apps/`。
+
+**待办**：旧的 CFDeskit 和 CF-Gallery 两个 GitHub 仓我们还没归档，要由我们在 GitHub 上操作。
+
+QuarkWidgets 不搬，继续当独立组件库走 submodule。我们顺手把它 FetchContent 兜底的 `GIT_TAG` 从 `v0.1.0` 改成 submodule 指针 `cc59c4d5cc372e00fb7b4e7c61bc44bd7ef326fa`（提交 `2ac8f6154`），因为 `v0.1.0` 没有 `Application::setAnimationFrameRate`，忘了带 `--recursive` 的 clone 会在 `ui/CFDesktopEntity.cpp` 编不过。
+
+---
+
+## 六、相关文档
 
 - 总体规划：[summary.md](summary.md)
 - 基础设施（IPC）：[06_infrastructure.md](06_infrastructure.md)

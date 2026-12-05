@@ -67,7 +67,9 @@ EXCLUDED_DIRS: Tuple[str, ...] = (
     "scripts",
     ".git",
     "test",
-    "third_party"
+    "third_party",
+    # npm packages ship C++ sources with headers (e.g. sharp under assets/)
+    "node_modules",
 )
 
 # File extensions to scan

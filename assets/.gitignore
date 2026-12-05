@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# VitePress cache & build output
+site/.vitepress/cache/
+site/.vitepress/dist/
+
+# Original full-resolution photos — NEVER commit.
+# Compressed web images live under site/.vitepress/public/images/ and ARE committed.
+originals/
+*.orig.jpg
+*.orig.jpeg
+
+# OS / editor
+.DS_Store
+*.swp
+*.log
+
+# VitePress temp dir (parity with the root site)
+site/.vitepress/.temp/

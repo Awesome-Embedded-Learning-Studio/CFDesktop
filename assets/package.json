@@ -1,0 +1,19 @@
+{
+  "name": "cf-gallery",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CFGallery — landscape & still-life photography collection by HNHKHNH and BombaxCeiba",
+  "scripts": {
+    "dev": "vitepress dev site",
+    "build": "vitepress build site",
+    "preview": "vitepress preview site",
+    "gen:images": "node scripts/gen-images.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5",
+    "vitepress": "1.6.4"
+  },
+  "dependencies": {
+    "photoswipe": "^5.4.4"
+  }
+}

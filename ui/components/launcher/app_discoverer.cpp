@@ -31,7 +31,7 @@ constexpr const char* kManifestName = "app.json";
 
 QList<AppEntry> AppDiscoverer::discover() {
     // Apps deployment target: <active_root>/apps/<id>/{exe, app.json}. This is
-    // where installed/built apps land (e.g. via CFDeskit's cmake --install).
+    // where installed/built apps land (e.g. via cmake --install of apps/).
     const QString apps_dir = cf::desktop::path::DesktopMainPathProvider::instance().absolutePath(
         cf::desktop::path::DesktopMainPathProvider::PathType::Apps);
     return discoverFrom(apps_dir);

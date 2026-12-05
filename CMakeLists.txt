@@ -68,17 +68,22 @@ log_module_end("base")
 
 # NOTE: ui/ was extracted to the QuarkWidgets submodule (Phase 2). It is consumed
 # below via setup_third_party() before desktop, which links QuarkWidgets::quarkwidgets.
+# GIT_TAG is the submodule pin (third_party/QuarkWidgets) rather than a release
+# tag: the fallback only runs when the submodule is not checked out, and it must
+# build the same revision as the submodule or APIs such as
+# Application::setAnimationFrameRate (used by ui/CFDesktopEntity.cpp) go missing.
 include(cmake/third_party_helper.cmake)
 setup_third_party(
     NAME           QuarkWidgets
     GIT_REPOSITORY https://github.com/Awesome-Embedded-Learning-Studio/QuarkWidgets.git
-    GIT_TAG        v0.1.0)
+    GIT_TAG        cc59c4d5cc372e00fb7b4e7c61bc44bd7ef326fa)
 
-# Standalone desktop apps now live in the separate `CFDeskit` repo
-# (https://github.com/Awesome-Embedded-Learning-Studio/CFDeskit). The main
-# repo no longer compiles apps — they are deployed as prebuilt artifacts into
-# <active_root>/apps/<id>/ at install/runtime, where AppDiscoverer scans them.
-# See third_party/apps/README.md for the deployment contract.
+# Bundled desktop apps live under apps/ (imported from the former CFDeskit
+# repository). They are independent executables started via QProcess, installed
+# into <prefix>/apps/<id>/ where AppDiscoverer scans them at runtime; the
+# desktop shell never links them. See apps/README.md for the deployment contract.
+# The option is declared here (before test/) so test/ can gate test/apps/ on it.
+option(CFDESKTOP_BUILD_APPS "Build the bundled desktop apps under apps/" ON)
 
 # ============================================================
 # UI layer (Material Design 3 components, platform backends; was desktop/ui/)
@@ -191,6 +196,15 @@ log_module_start("test")
 add_subdirectory(test)
 # Log test module end
 log_module_end("test")
+
+# ============================================================
+# Bundled desktop apps (imported from CFDeskit via git subtree)
+# ============================================================
+if(CFDESKTOP_BUILD_APPS)
+    log_module_start("apps")
+    add_subdirectory(apps)
+    log_module_end("apps")
+endif()
 
 # ============================================================
 # Post-Build Setup (必须在所有 add_subdirectory 之后)

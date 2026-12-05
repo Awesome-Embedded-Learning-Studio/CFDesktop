@@ -39,3 +39,13 @@ jobs:
 
       - name: Build docs
         run: pnpm build
+
+      # assets/ (CFGallery) ships in the same Pages artifact as the docs site
+      - name: Build CFGallery (assets/)
+        working-directory: assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Nest CFGallery under the docs site
+        run: cp -r assets/site/.vitepress/dist site/.vitepress/dist/cfgallery

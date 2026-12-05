@@ -1,0 +1,335 @@
+/* CFGallery custom styles.
+   Masonry gallery grid, full-bleed hero, teaser cards, PhotoSwipe caption.
+   Colors lean on VitePress CSS variables so light/dark themes stay in sync. */
+
+/* ============ Gallery masonry grid (GalleryGrid / FeaturedWall) ============ */
+.gg-grid {
+  column-gap: 12px;
+  column-count: 4;
+  margin: 24px 0;
+}
+@media (max-width: 1100px) {
+  .gg-grid {
+    column-count: 3;
+  }
+}
+@media (max-width: 760px) {
+  .gg-grid {
+    column-count: 2;
+  }
+}
+@media (max-width: 420px) {
+  .gg-grid {
+    column-count: 1;
+  }
+}
+
+.gg-item {
+  display: block;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 0;
+  background: var(--vp-c-bg-alt); /* placeholder fill while the thumb streams in */
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: zoom-in;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gg-item .g-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.4s ease;
+}
+
+.gg-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--vp-c-brand);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.gg-item:hover .g-thumb {
+  transform: scale(1.04);
+}
+
+/* ============ PhotoSwipe custom caption ("摄影师 · i / N") ============ */
+.gg-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  z-index: 10; /* above PhotoSwipe slide content (pswp__top-bar sits at 10) */
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0 16px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.gg-caption .gg-caption-num {
+  font-size: 13px;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============ Homepage hero (HomeHero.vue) ============ */
+.home-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 0 56px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.home-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  animation: heroKenBurns 18s ease-in-out infinite alternate;
+}
+
+@keyframes heroKenBurns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.home-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(120% 80% at 50% 30%, transparent 0%, rgba(0, 0, 0, 0.22) 60%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.12) 40%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+.home-hero-content {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  padding: 64px 24px;
+  max-width: 760px;
+}
+
+.home-hero-eyebrow {
+  margin: 0 0 18px;
+  font-size: 0.8rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.home-hero-title {
+  margin: 0 0 14px;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+.home-hero-tagline {
+  margin: 0 0 32px;
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.home-hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 0;
+  flex-wrap: wrap;
+}
+
+.home-hero-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.home-hero-stat strong {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+}
+
+.home-hero-stat strong .unit {
+  font-size: 0.6em;
+  font-weight: 600;
+  opacity: 0.8;
+  margin-left: 2px;
+}
+
+.home-hero-stat span {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* staggered fade-up for hero content */
+.home-hero-content > * {
+  animation: heroFadeUp 0.9s ease both;
+}
+.home-hero-content > *:nth-child(1) { animation-delay: 0.05s; }
+.home-hero-content > *:nth-child(2) { animation-delay: 0.15s; }
+.home-hero-content > *:nth-child(3) { animation-delay: 0.25s; }
+.home-hero-content > *:nth-child(4) { animation-delay: 0.35s; }
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.home-hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.home-hero-scroll-arrow {
+  width: 16px;
+  height: 16px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  animation: scrollBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: rotate(45deg) translate(0, 0); }
+  50%      { transform: rotate(45deg) translate(4px, 4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-bg,
+  .home-hero-scroll-arrow,
+  .home-hero-content > * {
+    animation: none !important;
+  }
+}
+
+/* ============ Homepage intro ============ */
+.home-intro {
+  max-width: 680px;
+  margin: 0 auto 56px;
+  padding: 0 24px;
+  text-align: center;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--vp-c-text-2);
+}
+
+.home-intro a {
+  color: var(--vp-c-brand);
+  font-weight: 600;
+}
+
+/* ============ Homepage teaser cards (GalleryTeaser.vue) ============ */
+.home-teasers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin: 24px 0 40px;
+}
+
+.gallery-teaser {
+  display: block;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 16px;
+  background: var(--vp-c-bg-alt);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gallery-teaser:hover {
+  transform: translateY(-3px);
+  border-color: var(--vp-c-brand);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+}
+
+.gallery-teaser-cover {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
+.gallery-teaser-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.gallery-teaser:hover .gallery-teaser-cover img {
+  transform: scale(1.05);
+}
+
+.gallery-teaser-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+.gallery-teaser-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.gallery-teaser-name {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--vp-c-text-1);
+}
+
+.gallery-teaser-cta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--vp-c-brand);
+}

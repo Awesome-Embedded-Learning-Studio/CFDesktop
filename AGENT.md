@@ -8,7 +8,7 @@
 ## Project Overview
 
 - **Name**: CFDesktop — Cross-platform Desktop Environment Framework
-- **Version**: 0.19.0
+- **Version**: 1.0.1 (the `project()` VERSION in `CMakeLists.txt`; the pre-push hook reads it)
 - **Tech**: C++23 / CMake 3.16+ / Qt 6.8.3 / Material Design 3
 - **Targets**: Windows 10/11, Linux/WSL, Embedded ARM
 - **Repo**: https://github.com/Charliechen114514/CFDesktop

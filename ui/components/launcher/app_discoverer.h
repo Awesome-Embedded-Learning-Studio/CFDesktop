@@ -28,7 +28,8 @@ namespace cf::desktop::desktop_component {
  *
  * The discovery contract:
  * - Scans @c <active_root>/apps/<id>/app.json (the runtime deployment target
- *   — where built apps are installed, e.g. via CFDeskit's @c cmake --install).
+ *   — where built apps are installed, e.g. via @c cmake --install of the
+ *   bundled apps under @c apps/).
  * - Fields: @c app_id, @c display_name, @c icon (relative to manifest),
  *   @c exec (relative to manifest).
  * - @c icon_path / @c exec_command are resolved to absolute paths
