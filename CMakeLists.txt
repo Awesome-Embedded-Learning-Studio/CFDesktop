@@ -45,12 +45,20 @@ cf_apply_desktop_root_overlay()
 # ============================================================
 # Third-party: aex (foundation utils, header-only). MUST precede base —
 # the slimmed cfbase links aex::aex for expected/scope_guard/macro.
+#
+# aex is vendored as plain sources (no submodule, no download step).
+# third_party/aex is a byte-identical snapshot of upstream commit
+# 11ea60a26c1aef3d1173f4b7f609746aa8b13042 (v0.1.0 plus its CI commit),
+# taken on 2026-12-05. Upstream main has since removed every header this
+# project uses, so the pointer can no longer follow upstream.
+#
+# The tree hash must stay equal to
+#   9747e61f1f471492653558a480a727a770fb0b31
+# check with: git rev-parse HEAD:third_party/aex
+# Do not edit the vendored tree in place. Provenance and the update
+# policy live in document/todo/desktop/aels_cross_repo_deps.md.
 # ============================================================
-include(cmake/third_party_helper.cmake)
-setup_third_party(
-    NAME           aex
-    GIT_REPOSITORY https://github.com/Awesome-Embedded-Learning-Studio/aex.git
-    GIT_TAG        v0.1.0)
+add_subdirectory(third_party/aex)
 
 # Log base module start
 log_module_start("base")
@@ -60,6 +68,7 @@ log_module_end("base")
 
 # NOTE: ui/ was extracted to the QuarkWidgets submodule (Phase 2). It is consumed
 # below via setup_third_party() before desktop, which links QuarkWidgets::quarkwidgets.
+include(cmake/third_party_helper.cmake)
 setup_third_party(
     NAME           QuarkWidgets
     GIT_REPOSITORY https://github.com/Awesome-Embedded-Learning-Studio/QuarkWidgets.git
