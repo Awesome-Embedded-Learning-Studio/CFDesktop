@@ -17,7 +17,7 @@ hero:
       link: /status/current
     - theme: alt
       text: 桌面路线图
-      link: /todo/desktop/
+      link: /todo/
 
 features:
   - title: 三层架构

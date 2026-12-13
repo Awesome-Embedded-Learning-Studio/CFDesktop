@@ -39,7 +39,7 @@ const projectConfig: ProjectConfig = {
     { text: "状态", link: "/status/current" },
     { text: "开发", link: "/development/" },
     { text: "架构", link: "/design_stage/system_architecture_overview" },
-    { text: "桌面路线图", link: "/todo/desktop/" },
+    { text: "桌面路线图", link: "/todo/" },
     { text: "手册", link: "/HandBook/" },
     { text: "GitHub", link: "https://github.com/Awesome-Embedded-Learning-Studio/CFDesktop" }
   ],

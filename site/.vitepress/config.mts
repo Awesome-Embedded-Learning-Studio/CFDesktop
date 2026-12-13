@@ -68,19 +68,18 @@ function scanDir(dir: string, urlPrefix: string, depth = 0): SidebarItem[] {
     const stat = statSync(fullPath);
 
     if (stat.isDirectory()) {
-      const indexPath = join(fullPath, "index.md");
-      const children = scanDir(fullPath, `${urlPrefix}/${name}`, depth + 1);
-      const title = extractTitle(indexPath) || humanize(name);
+      const prefix = `${urlPrefix}/${name}`;
+      const children = scanDir(fullPath, prefix, depth + 1);
+      // AELS task areas use README.md as their entry page.
+      const useReadme = urlPrefix === "/todo" && !existsSync(join(fullPath, "index.md"));
+      const entry = join(fullPath, useReadme ? "README.md" : "index.md");
+      const title = extractTitle(entry) || humanize(name);
+      const link = existsSync(entry) ? `${prefix}/${useReadme ? "README" : ""}` : undefined;
 
       if (children.length > 0) {
-        items.push({
-          text: title,
-          link: existsSync(indexPath) ? `${urlPrefix}/${name}/` : undefined,
-          collapsed: depth > 0,
-          items: children
-        });
-      } else if (existsSync(indexPath)) {
-        items.push({ text: title, link: `${urlPrefix}/${name}/` });
+        items.push({ text: title, link, collapsed: depth > 0, items: children });
+      } else if (link) {
+        items.push({ text: title, link });
       }
       continue;
     }
